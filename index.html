@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="T.C. Adalet Bakanlığı - Cumhuriyet Savcılığı Başvuru Portalı">
+    <title>T.C. Adalet Bakanlığı | Savcılık Başvuru Portalı</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-deep: #05070a;
+            --accent-gold: #c6a357;
+            --accent-gold-light: #d4b76a;
+            --glass-bg: rgba(17, 21, 28, 0.85);
+            --glass-border: rgba(198, 163, 87, 0.15);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --text-muted: #64748b;
+            --error: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --shadow-gold: rgba(198, 163, 87, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(198, 163, 87, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(26, 34, 48, 0.8) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(17, 21, 28, 0.5) 0%, var(--bg-deep) 100%);
+            background-attachment: fixed;
+            padding: 40px 20px;
+        }
+
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero { 
+            text-align: center; 
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '⚖️';
+            font-size: 48px;
+            display: block;
+            margin-bottom: 20px;
+            opacity: 0.8;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 { 
+            font-size: clamp(28px, 5vw, 42px); 
+            font-weight: 800; 
+            margin: 0; 
+            background: linear-gradient(135deg, #fff 0%, var(--accent-gold) 50%, var(--accent-gold-light) 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero p { 
+            font-size: 11px; 
+            letter-spacing: 6px; 
+            text-transform: uppercase; 
+            color: var(--accent-gold); 
+            margin-top: 12px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .hero-divider {
+            width: 60px; 
+            height: 3px; 
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent); 
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        .main-card { 
+            background: var(--glass-bg); 
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid var(--glass-border); 
+            border-top: 4px solid var(--accent-gold); 
+            border-radius: 24px; 
+            padding: 40px; 
+            box-shadow: 
+                0 25px 50px -12px rgba(0,0,0,0.5),
+                0 0 0 1px rgba(255,255,255,0.02) inset;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        }
+
+        .section-tag { 
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px; 
+            background: linear-gradient(135deg, rgba(198, 163, 87, 0.15), rgba(198, 163, 87, 0.05)); 
+            color: var(--accent-gold); 
+            border-radius: 50px; 
+            font-size: 11px; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            margin: 30px 0 20px 0;
+            border: 1px solid rgba(198, 163, 87, 0.2);
+            letter-spacing: 0.5px;
+        }
+
+        .section-tag:first-child { margin-top: 0; }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px; 
+        }
+        
+        .full { grid-column: 1 / -1; }
+
+        .form-group { position: relative; }
+
+        .form-group label { 
+            display: block; 
+            font-size: 13px; 
+            font-weight: 600; 
+            margin-bottom: 8px; 
+            color: var(--text-dim);
+            transition: color 0.3s;
+        }
+
+        .form-group:focus-within label {
+            color: var(--accent-gold);
+        }
+
+        .input-wrapper { position: relative; }
+
+        input, textarea, select {
+            width: 100%; 
+            background: rgba(0,0,0,0.4); 
+            border: 1px solid rgba(255,255,255,0.1); 
+            border-radius: 12px; 
+            padding: 14px 16px; 
+            color: var(--text-main); 
+            font-size: 14px; 
+            font-family: inherit; 
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:hover, textarea:hover, select:hover {
+            border-color: rgba(198, 163, 87, 0.3);
+            background: rgba(0,0,0,0.5);
+        }
+
+        input:focus, textarea:focus, select:focus { 
+            border-color: var(--accent-gold); 
+            background: rgba(0,0,0,0.6);
+            box-shadow: 0 0 0 3px rgba(198, 163, 87, 0.1);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        textarea { 
+            min-height: 120px; 
+            resize: vertical; 
+            line-height: 1.5;
+        }
+
+        .char-counter {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+            background: rgba(0,0,0,0.6);
+            padding: 2px 8px;
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: var(--error);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 12px;
+            margin-top: 6px;
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .form-group.error .error-message { display: flex; }
+
+        .submit-btn { 
+            width: 100%; 
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light)); 
+            color: #000; 
+            padding: 18px 24px; 
+            border: none; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            font-size: 15px;
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            margin-top: 30px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover:not(:disabled)::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover:not(:disabled) { 
+            transform: translateY(-2px); 
+            box-shadow: 0 20px 40px var(--shadow-gold);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .submit-btn.loading {
+            color: transparent;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(0,0,0,0.3);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            position: absolute;
+            display: none;
+        }
+
+        .submit-btn.loading .spinner {
+            display: block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #statusMsg { 
+            text-align: center; 
+            margin-top: 20px; 
+            font-size: 14px; 
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #statusMsg.success {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            display: block;
+        }
+
+        #statusMsg.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            display: block;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+            z-index: 1000;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        .security-notice {
+            background: rgba(198, 163, 87, 0.05);
+            border: 1px solid rgba(198, 163, 87, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .security-notice::before {
+            content: '🔒';
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 20px 16px; }
+            .main-card { padding: 24px; }
+            .grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 28px; }
+        }
+
+        *:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar" style="width: 0%"></div>
+
+<div class="container">
+    <header class="hero">
+        <p>TÜRKİYE CUMHURİYETİ</p>
+        <h1>ADALET BAKANLIĞI</h1>
+        <div class="hero-divider"></div>
+    </header>
+
+    <div class="main-card">
+        <div class="security-notice">
+            <div>
+                <strong style="color: var(--accent-gold); display: block; margin-bottom: 4px;">Güvenli Başvuru Sistemi</strong>
+                Tüm veriler şifreli kanallar üzerinden iletilmektedir. Başvurunuz sadece yetkili Adalet Bakanlığı personeli tarafından görüntülenecektir.
+            </div>
+        </div>
+
+        <form id="applyForm" novalidate>
+            <span class="section-tag">I. KİMLİK & KARİYER</span>
+            <div class="grid">
+                <div class="form-group">
+                    <label for="q1">1. İsim ve Soyisim <span style="color: var(--error)">*</span></label>
+                    <input type="text" id="q1" name="fullName" required maxlength="100" 
+                           placeholder="Adınız ve soyadınız" autocomplete="name">
+                    <span class="error-message">⚠ İsim ve soyisim zorunludur</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q2">2. Şehirdeki Deneyim Süreniz <span style="color: var(--error)">*</span></label>
+                    <input type="text" id="q2" name="experience" required maxlength="50"
+                           placeholder="Örn: 2 yıl, 6 ay">
+                    <span class="error-message">⚠ Deneyim süresi zorunludur</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q3">3. Discord ID / Hex ID <span style="color: var(--error)">*</span></label>
+                    <input type="text" id="q3" name="discordId" required maxlength="50"
+                           placeholder="Discord ID'niz">
+                    <span class="error-message">⚠ Discord ID zorunludur</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q5">5. Hukuk Eğitim ve Derece Durumunuz <span style="color: var(--error)">*</span></label>
+                    <input type="text" id="q5" name="education" required maxlength="100"
+                           placeholder="Hukuk eğitiminiz">
+                    <span class="error-message">⚠ Eğitim bilgisi zorunludur</span>
+                </div>
+                
+                <div class="form-group full">
+                    <label for="q4">4. Geçmiş Adli/İdari Kamu Hizmetleriniz <span style="color: var(--error)">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="q4" name="pastService" required maxlength="1000"
+                                  placeholder="Daha önce çalıştığınız kamu kurumları ve görevleriniz..."></textarea>
+                        <span class="char-counter">0/1000</span>
+                    </div>
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+            </div>
+
+            <span class="section-tag">II. İDDİA MAKAMI & SORUŞTURMA</span>
+            <div class="grid">
+                <div class="form-group full">
+                    <label for="q6">6. "Cumhuriyet Savcısı" ünvanının kamu düzenindeki yeri nedir? <span style="color: var(--error)">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="q6" name="roleUnderstanding" required maxlength="2000"
+                                  placeholder="Savcılık makamının devlet düzenindeki önemini açıklayınız..."></textarea>
+                        <span class="char-counter">0/2000</span>
+                    </div>
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group full">
+                    <label for="q7">7. Suç şüphesi olan bir olayda kolluk kuvvetlerini (LSPD/BCSO vb.) nasıl yönlendirirsiniz? <span style="color: var(--error)">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="q7" name="policeDirection" required maxlength="2000"
+                                  placeholder="Kolluk kuvvetleriyle koordinasyon stratejinizi belirtiniz..."></textarea>
+                        <span class="char-counter">0/2000</span>
+                    </div>
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q8">8. İddianame hazırlarken tarafsızlık ilkesini nasıl korursunuz? <span style="color: var(--error)">*</span></label>
+                    <input type="text" id="q8" name="impartiality" required maxlength="500"
+                           placeholder="Tarafsızlık ilkesi">
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q9">9. Delillerin hukuka uygun toplanması konusundaki tavrınız nedir? <span style="color: var(--error)">*</span></label>
+                    <input type="text" id="q9" name="evidenceApproach" required maxlength="500"
+                           placeholder="Delil toplama yaklaşımınız">
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group full">
+                    <label for="q10">10. Bir şüphelinin tutuklanma talebi için gerekli olan temel şartlar nelerdir? <span style="color: var(--error)">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="q10" name="arrestConditions" required maxlength="1500"
+                                  placeholder="Tutuklama şartlarını hukuki çerçevede açıklayınız..."></textarea>
+                        <span class="char-counter">0/1500</span>
+                    </div>
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group full">
+                    <label for="q11">11. Suç örgütleri ve çetelerle mücadelede izleyeceğiniz stratejik yol nedir? <span style="color: var(--error)">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="q11" name="organizedCrimeStrategy" required maxlength="2000"
+                                  placeholder="Örgütlü suçla mücadele stratejiniz..."></textarea>
+                        <span class="char-counter">0/2000</span>
+                    </div>
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group full">
+                    <label for="q12">12. Kanunsuz emir veren bir mülki amir karşısındaki hukuki tutumunuz? <span style="color: var(--error)">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="q12" name="unlawfulOrderResponse" required maxlength="1500"
+                                  placeholder="Hukuka aykırı emir karşısındaki tavrınız..."></textarea>
+                        <span class="char-counter">0/1500</span>
+                    </div>
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group full">
+                    <label for="q13">13. Toplum vicdanını yaralayan olaylarda "Hızlı Soruşturma" prensibiniz? <span style="color: var(--error)">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="q13" name="fastInvestigation" required maxlength="1500"
+                                  placeholder="Hızlı soruşturma yaklaşımınız..."></textarea>
+                        <span class="char-counter">0/1500</span>
+                    </div>
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q14">14. Öncelik: Suçun cezalandırılması mı, şüphelinin topluma kazandırılması mı? <span style="color: var(--error)">*</span></label>
+                    <input type="text" id="q14" name="priority" required maxlength="300"
+                           placeholder="Önceliğinizi belirtiniz">
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q15">15. Savcılık makamının vakarı ve halka karşı duruşu nasıl olmalıdır? <span style="color: var(--error)">*</span></label>
+                    <input type="text" id="q15" name="demeanor" required maxlength="300"
+                           placeholder="Makam duruşunuz">
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+            </div>
+
+            <span class="section-tag">III. ETİK & OTORİTE</span>
+            <div class="grid">
+                <div class="form-group full">
+                    <label for="q16">16. Neden başka bir makam değil de Savcılık? <span style="color: var(--error)">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="q16" name="whyProsecutor" required maxlength="1500"
+                                  placeholder="Savcılık mesleğini seçme nedenleriniz..."></textarea>
+                        <span class="char-counter">0/1500</span>
+                    </div>
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q17">17. Haftalık mesai ve dosya takip taahhüdünüz? <span style="color: var(--error)">*</span></label>
+                    <input type="text" id="q17" name="availability" required maxlength="200"
+                           placeholder="Haftalık çalışma saatleriniz">
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="q19">19. Karar verme ve liderlik puanınız (1-10) <span style="color: var(--error)">*</span></label>
+                    <input type="number" id="q19" name="leadershipScore" min="1" max="10" required
+                           placeholder="1-10 arası">
+                    <span class="error-message">⚠ 1-10 arası bir değer giriniz</span>
+                </div>
+                
+                <div class="form-group full">
+                    <label for="q18">18. Soruşturmanın gizliliği ilkesine ne kadar bağlısınız? <span style="color: var(--error)">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="q18" name="confidentiality" required maxlength="1000"
+                                  placeholder="Gizlilik ilkesine bağlılığınız..."></textarea>
+                        <span class="char-counter">0/1000</span>
+                    </div>
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+                
+                <div class="form-group full">
+                    <label for="q20">20. Adalet sistemindeki hiyerarşik yapıya ve Hakimlik makamına saygınız? <span style="color: var(--error)">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="q20" name="hierarchyRespect" required maxlength="1000"
+                                  placeholder="Hiyerarşik yapıya saygınız..."></textarea>
+                        <span class="char-counter">0/1000</span>
+                    </div>
+                    <span class="error-message">⚠ Bu alan zorunludur</span>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span>SAVCILIK BAŞVURUSUNU İLET</span>
+                <div class="spinner"></div>
+            </button>
+            
+            <div id="statusMsg" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+    
+    <footer style="text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 12px;">
+        <p>© 2026 T.C. Adalet Bakanlığı | Tüm hakları saklıdır.</p>
+        <p style="margin-top: 8px; opacity: 0.7;">Bu form SSL şifrelemesi ile korunmaktadır.</p>
+    </footer>
+</div>
+
+<script>
+    class ApplicationForm {
+        constructor() {
+            this.form = document.getElementById('applyForm');
+            this.submitBtn = document.getElementById('submitBtn');
+            this.statusMsg = document.getElementById('statusMsg');
+            this.progressBar = document.getElementById('progressBar');
+            
+            // Discord webhook ve rol ayarları
+            this.webhookURL = 'https://discord.com/api/webhooks/1482169964768268369/NdqxbkkjO5qKvFiA0O-c9IICtHvnMWXhNnFCJROM0eEe698ZHF1wkg5NWfEjBP1Kq5-V';
+            this.roleID = '1458785244261122132';
+            
+            // Rate limit: 4 saat
+            this.RATE_LIMIT_MS = 14400000;
+            
+            this.init();
+        }
+
+        init() {
+            this.setupEventListeners();
+            this.setupCharacterCounters();
+            this.setupAutoSave();
+            this.loadSavedData();
+        }
+
+        setupEventListeners() {
+            this.form.querySelectorAll('input, textarea').forEach(field => {
+                field.addEventListener('blur', () => this.validateField(field));
+                field.addEventListener('input', () => {
+                    this.updateProgress();
+                    this.clearError(field);
+                });
+            });
+
+            this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+
+            window.addEventListener('beforeunload', (e) => {
+                if (this.hasUnsavedChanges()) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                }
+            });
+        }
+
+        setupCharacterCounters() {
+            this.form.querySelectorAll('textarea, input[maxlength]').forEach(field => {
+                const counter = field.parentElement?.querySelector('.char-counter');
+                if (!counter) return;
+
+                const updateCounter = () => {
+                    const current = field.value.length;
+                    const max = field.getAttribute('maxlength');
+                    counter.textContent = `${current}/${max}`;
+                    
+                    if (current > max * 0.9) {
+                        counter.style.color = 'var(--warning)';
+                    } else if (current > max * 0.7) {
+                        counter.style.color = 'var(--accent-gold)';
+                    } else {
+                        counter.style.color = 'var(--text-muted)';
+                    }
+                };
+
+                field.addEventListener('input', updateCounter);
+                updateCounter();
+            });
+        }
+
+        setupAutoSave() {
+            setInterval(() => this.saveToLocalStorage(), 30000);
+            this.form.addEventListener('input', () => this.saveToLocalStorage());
+        }
+
+        saveToLocalStorage() {
+            const formData = new FormData(this.form);
+            const data = Object.fromEntries(formData.entries());
+            localStorage.setItem('prosecutor_application_draft', JSON.stringify({
+                data,
+                timestamp: new Date().toISOString()
+            }));
+        }
+
+        loadSavedData() {
+            const saved = localStorage.getItem('prosecutor_application_draft');
+            if (!saved) return;
+
+            try {
+                const { data, timestamp } = JSON.parse(saved);
+                const savedDate = new Date(timestamp);
+                const now = new Date();
+                const hoursDiff = (now - savedDate) / (1000 * 60 * 60);
+
+                if (hoursDiff > 24) {
+                    localStorage.removeItem('prosecutor_application_draft');
+                    return;
+                }
+
+                if (confirm('Önceki oturumdan kaydedilmiş bir başvuru bulundu. Yüklemek ister misiniz?')) {
+                    Object.keys(data).forEach(key => {
+                        const field = this.form.elements[key];
+                        if (field) field.value = data[key];
+                    });
+                    this.updateProgress();
+                }
+            } catch (e) {
+                console.error('Kayıt yüklenirken hata:', e);
+            }
+        }
+
+        hasUnsavedChanges() {
+            const formData = new FormData(this.form);
+            for (let [key, value] of formData.entries()) {
+                if (value.trim() !== '') return true;
+            }
+            return false;
+        }
+
+        validateField(field) {
+            const formGroup = field.closest('.form-group');
+            let isValid = true;
+
+            if (field.hasAttribute('required') && !field.value.trim()) {
+                isValid = false;
+            }
+
+            if (field.type === 'number') {
+                const min = parseInt(field.min);
+                const max = parseInt(field.max);
+                const val = parseInt(field.value);
+                if (val < min || val > max || isNaN(val)) isValid = false;
+            }
+
+            if (field.name === 'discordId' && field.value) {
+                const discordPattern = /^\d{17,20}$/;
+                if (!discordPattern.test(field.value.replace(/\s/g, ''))) {
+                    isValid = false;
+                }
+            }
+
+            if (isValid) {
+                formGroup.classList.remove('error');
+            } else {
+                formGroup.classList.add('error');
+            }
+
+            return isValid;
+        }
+
+        clearError(field) {
+            field.closest('.form-group')?.classList.remove('error');
+        }
+
+        updateProgress() {
+            const fields = this.form.querySelectorAll('input[required], textarea[required]');
+            const filled = Array.from(fields).filter(f => f.value.trim() !== '').length;
+            const percent = (filled / fields.length) * 100;
+            this.progressBar.style.width = `${percent}%`;
+        }
+
+        checkRateLimit() {
+            const lastSubmit = localStorage.getItem('last_submit_time');
+            
+            if (lastSubmit) {
+                const timePassed = Date.now() - parseInt(lastSubmit);
+                if (timePassed < this.RATE_LIMIT_MS) {
+                    const remainingSeconds = Math.ceil((this.RATE_LIMIT_MS - timePassed) / 1000);
+                    const hours = Math.floor(remainingSeconds / 3600);
+                    const minutes = Math.floor((remainingSeconds % 3600) / 60);
+                    
+                    let timeText = '';
+                    if (hours > 0) timeText += `${hours} saat `;
+                    if (minutes > 0) timeText += `${minutes} dakika`;
+                    
+                    this.showStatus(`⏳ Tekrar başvuru için kalan süre: ${timeText}`, 'error');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        sanitizeInput(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        truncate(str, maxLength) {
+            return str.length > maxLength ? str.substring(0, maxLength) + '...' : str;
+        }
+
+        async handleSubmit(e) {
+            e.preventDefault();
+
+            let isValid = true;
+            this.form.querySelectorAll('input[required], textarea[required]').forEach(field => {
+                if (!this.validateField(field)) isValid = false;
+            });
+
+            if (!isValid) {
+                this.showStatus('Lütfen tüm zorunlu alanları doğru şekilde doldurun.', 'error');
+                const firstError = this.form.querySelector('.error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            if (!this.checkRateLimit()) {
+                return;
+            }
+
+            this.setLoading(true);
+
+            try {
+                const formData = new FormData(this.form);
+                const data = Object.fromEntries(formData.entries());
+                const embed = this.createDiscordEmbed(data);
+                
+                const response = await fetch(this.webhookURL, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(embed)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                localStorage.setItem('last_submit_time', Date.now().toString());
+                localStorage.removeItem('prosecutor_application_draft');
+                
+                this.showStatus('✅ Savcılık başvurunuz başarıyla iletildi. Makamca değerlendirilecektir.', 'success');
+                this.form.reset();
+                this.updateProgress();
+                
+                setTimeout(() => {
+                    this.form.style.display = 'none';
+                    document.querySelector('.security-notice').innerHTML = 
+                        '<strong style="color: var(--success);">✓ Başvurunuz alındı</strong><br>En kısa sürede size dönüş yapılacaktır.';
+                }, 3000);
+
+            } catch (error) {
+                console.error('Gönderim hatası:', error);
+                this.showStatus(`❌ ${error.message || 'Başvuru gönderilirken bir hata oluştu. Lütfen tekrar deneyin.'}`, 'error');
+                this.setLoading(false);
+            }
+        }
+
+        createDiscordEmbed(data) {
+            const timestamp = new Date().toISOString();
+            
+            return {
+                username: "T.C. Adalet Bakanlığı",
+                avatar_url: "https://cdn.discordapp.com/embed/avatars/0.png",
+                content: `<@&${this.roleID}>`,
+                embeds: [{
+                    title: "🏛️ YENİ CUMHURİYET SAVCISI BAŞVURUSU",
+                    color: 0xc6a357,
+                    description: `Adalet teşkilatı için yeni bir **Savcı** adayı başvurdu.`,
+                    fields: [
+                        { 
+                            name: "👤 İsim Soyisim", 
+                            value: this.truncate(this.sanitizeInput(data.fullName || 'Belirtilmemiş'), 256), 
+                            inline: true 
+                        },
+                        { 
+                            name: "🕒 Şehir Tecrübesi", 
+                            value: this.truncate(this.sanitizeInput(data.experience || 'Belirtilmemiş'), 256), 
+                            inline: true 
+                        },
+                        { 
+                            name: "🆔 Discord / Hex", 
+                            value: this.truncate(this.sanitizeInput(data.discordId || 'Belirtilmemiş'), 256), 
+                            inline: true 
+                        },
+                        { 
+                            name: "🎓 Eğitim/Derece", 
+                            value: this.truncate(this.sanitizeInput(data.education || 'Belirtilmemiş'), 1024) 
+                        },
+                        { 
+                            name: "💼 Geçmiş Hizmetler", 
+                            value: this.truncate(this.sanitizeInput(data.pastService || 'Belirtilmemiş'), 1024) 
+                        },
+                        { 
+                            name: "⚖️ Makam Bilinci", 
+                            value: this.truncate(this.sanitizeInput(data.roleUnderstanding || 'Belirtilmemiş'), 1024) 
+                        },
+                        { 
+                            name: "👮 Kolluk Yönetimi", 
+                            value: this.truncate(this.sanitizeInput(data.policeDirection || 'Belirtilmemiş'), 1024) 
+                        },
+                        { 
+                            name: "⚖️ Tarafsızlık", 
+                            value: this.truncate(this.sanitizeInput(data.impartiality || 'Belirtilmemiş'), 512), 
+                            inline: true 
+                        },
+                        { 
+                            name: "📋 Delil Yaklaşımı", 
+                            value: this.truncate(this.sanitizeInput(data.evidenceApproach || 'Belirtilmemiş'), 512), 
+                            inline: true 
+                        },
+                        { 
+                            name: "🔒 Tutuklama Şartları", 
+                            value: this.truncate(this.sanitizeInput(data.arrestConditions || 'Belirtilmemiş'), 1024) 
+                        },
+                        { 
+                            name: "🎯 Örgütlü Suç Stratejisi", 
+                            value: this.truncate(this.sanitizeInput(data.organizedCrimeStrategy || 'Belirtilmemiş'), 1024) 
+                        },
+                        { 
+                            name: "⚠️ Kanunsuz Emir Tavrı", 
+                            value: this.truncate(this.sanitizeInput(data.unlawfulOrderResponse || 'Belirtilmemiş'), 1024) 
+                        },
+                        { 
+                            name: "⚡ Hızlı Soruşturma", 
+                            value: this.truncate(this.sanitizeInput(data.fastInvestigation || 'Belirtilmemiş'), 1024) 
+                        },
+                        { 
+                            name: "📊 Öncelik", 
+                            value: this.truncate(this.sanitizeInput(data.priority || 'Belirtilmemiş'), 256), 
+                            inline: true 
+                        },
+                        { 
+                            name: "🎩 Makam Duruşu", 
+                            value: this.truncate(this.sanitizeInput(data.demeanor || 'Belirtilmemiş'), 256), 
+                            inline: true 
+                        },
+                        { 
+                            name: "📝 Neden Savcılık?", 
+                            value: this.truncate(this.sanitizeInput(data.whyProsecutor || 'Belirtilmemiş'), 1024) 
+                        },
+                        { 
+                            name: "⏰ Haftalık Mesai", 
+                            value: this.truncate(this.sanitizeInput(data.availability || 'Belirtilmemiş'), 256), 
+                            inline: true 
+                        },
+                        { 
+                            name: "⭐ Liderlik Puanı", 
+                            value: data.leadershipScore || 'Belirtilmemiş', 
+                            inline: true 
+                        },
+                        { 
+                            name: "🔐 Gizlilik Bağlılığı", 
+                            value: this.truncate(this.sanitizeInput(data.confidentiality || 'Belirtilmemiş'), 1024) 
+                        },
+                        { 
+                            name: "🏛️ Hiyerarşi Saygısı", 
+                            value: this.truncate(this.sanitizeInput(data.hierarchyRespect || 'Belirtilmemiş'), 1024) 
+                        }
+                    ],
+                    footer: { 
+                        text: "T.C. Adalet Bakanlığı | Savcılık Kayıt Sistemi", 
+                        icon_url: "https://cdn.discordapp.com/embed/avatars/0.png" 
+                    },
+                    timestamp: timestamp
+                }]
+            };
+        }
+
+        setLoading(loading) {
+            if (loading) {
+                this.submitBtn.classList.add('loading');
+                this.submitBtn.disabled = true;
+            } else {
+                this.submitBtn.classList.remove('loading');
+                this.submitBtn.disabled = false;
+            }
+        }
+
+        showStatus(message, type) {
+            this.statusMsg.textContent = message;
+            this.statusMsg.className = type;
+            
+            if (type === 'error') {
+                this.statusMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        new ApplicationForm();
+    });
+
+    console.log('%c⚠️ GÜVENLİK UYARISI', 'color: #c6a357; font-size: 24px; font-weight: bold;');
+    console.log('%cBu sayfa T.C. Adalet Bakanlığı\'na aittir. Yetkisiz erişim ve değişiklik yasaktır.', 'color: #94a3b8; font-size: 14px;');
+</script>
+
+</body>
+</html>
